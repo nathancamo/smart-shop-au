@@ -26,6 +26,6 @@ npm run dev:api   # http://127.0.0.1:3001
 npm run dev:web   # http://127.0.0.1:5173
 ```
 
-## Phone access
+## Hosting
 
-The user service `smartshop.service` serves the built app on `127.0.0.1:4173`; `tailscale serve` shares it tailnet-only at https://elite.goblin-geological.ts.net:8447/. After code changes, run `npm run build`. To stop sharing: `tailscale serve --https=8447 off` and `systemctl --user disable --now smartshop`.
+Runs on minipc, tailnet-only: https://minipc.goblin-geological.ts.net:8447/ (user service `smartshop` serves `~/smartshop/site` on 127.0.0.1:4173, shared with `tailscale serve`). Publish changes with `npm run deploy`.
