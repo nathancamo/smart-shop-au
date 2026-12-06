@@ -2,26 +2,16 @@ export type StoreId = 'woolworths' | 'coles' | 'aldi' | 'chemist_warehouse';
 
 export type UnitKind = 'g' | 'ml' | 'sheet' | 'wash' | 'serve' | 'unit';
 
-export type NormalizedUnitLabel = '$/100g' | '$/100mL' | '$/sheet' | '$/wash' | '$/serve' | '$/unit';
+export type NormalizedUnitLabel =
+  '$/100g' | '$/100mL' | '$/sheet' | '$/wash' | '$/serve' | '$/unit';
 
-export type PriceSource =
-  | 'local_seed'
-  | 'public_catalogue'
-  | 'csv_import'
-  | 'manual_override';
+export type PriceSource = 'local_seed' | 'public_catalogue' | 'csv_import' | 'manual_override';
 
 export interface ProductRecord {
   id: string;
   name: string;
   category:
-    | 'protein'
-    | 'produce'
-    | 'pantry'
-    | 'dairy'
-    | 'pet'
-    | 'household'
-    | 'vitamin'
-    | 'hydration';
+    'protein' | 'produce' | 'pantry' | 'dairy' | 'pet' | 'household' | 'vitamin' | 'hydration';
   unitKind: UnitKind;
   packSize: number;
   bariatricFriendly: boolean;
