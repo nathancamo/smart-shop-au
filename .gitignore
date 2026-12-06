@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-ssr/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.local
+.env*
+coverage/
+.DS_Store
+.smart-shop-au-manifest.txt
+*.tsbuildinfo
+*.db-wal
+*.db-shm

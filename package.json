@@ -1,0 +1,14 @@
+{
+  "name": "smart-shop-au",
+  "version": "0.1.0",
+  "private": true,
+  "description": "$0/month local-first Australian fortnightly grocery & household budget optimizer",
+  "scripts": {
+    "dev:api": "npm --prefix api run dev",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm --prefix api run build && npm --prefix web run build",
+    "lint": "npm --prefix api run lint && npm --prefix web run lint",
+    "test": "npm --prefix api test && npm --prefix web test",
+    "format": "prettier --write ."
+  }
+}
