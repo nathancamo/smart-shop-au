@@ -18,6 +18,47 @@ const TABS = [
 ] as const;
 
 export function App() {
+  const [unlocked, setUnlocked] = useState(false);
+
+  if (!unlocked) return <AccessGate onUnlock={() => setUnlocked(true)} />;
+
+  return <ShopApp />;
+}
+
+function AccessGate({ onUnlock }: { onUnlock: () => void }) {
+  const [answer, setAnswer] = useState('');
+
+  return (
+    <main className="access-gate">
+      <form
+        className={`access-gate__form${answer ? ' is-filled' : ''}`}
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <label className="sr-only" htmlFor="access-answer">
+          Secret answer
+        </label>
+        <input
+          id="access-answer"
+          className="access-gate__input"
+          type="password"
+          inputMode="numeric"
+          autoComplete="off"
+          autoFocus
+          value={answer}
+          onChange={(event) => {
+            setAnswer(event.target.value);
+            if (event.target.value === '28') onUnlock();
+          }}
+        />
+      </form>
+      <span className="access-gate__cursor" aria-hidden="true">
+        |
+      </span>
+    </main>
+  );
+}
+
+function ShopApp() {
   const [state, setState] = useState(loadState);
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('shop');
   const today = todayIso();
