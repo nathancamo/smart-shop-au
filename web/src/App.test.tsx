@@ -1,12 +1,23 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App.tsx';
 
 describe('SmartShop AU App', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    window.scrollTo = () => {};
+    window.innerWidth = 1024;
+  });
   afterEach(cleanup);
 
-  const open = (name: RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+  const open = (name: RegExp) =>
+    fireEvent.click(
+      within(screen.getByRole('navigation', { name: 'Desktop sections' })).getByRole('button', {
+        name,
+      }),
+    );
+  const clickButton = (name: RegExp) =>
+    fireEvent.click(screen.getByRole('button', { name }));
   const unlock = () =>
     fireEvent.change(screen.getByLabelText('Secret answer'), {
       target: { value: '28' },
@@ -40,24 +51,51 @@ describe('SmartShop AU App', () => {
   it('updates the total from the list and remembers it', () => {
     const first = render(<App />);
     unlock();
-    open(/More Rolled Oats/);
-    expect(screen.getByText('$101.29')).toBeInTheDocument();
+    open(/Shopping list/);
+    clickButton(/More Rolled Oats/);
+    expect(screen.getAllByText('$101.29').length).toBeGreaterThan(0);
     first.unmount();
     render(<App />);
     unlock();
-    expect(screen.getByText('$101.29')).toBeInTheDocument();
+    expect(screen.getAllByText('$101.29').length).toBeGreaterThan(0);
   });
 
   it('opens every section', () => {
     render(<App />);
     unlock();
     for (const [tab, heading] of [
+      [/Overview/, 'This fortnight’s stocktake'],
+      [/Shopping list/, 'Shopping list'],
       [/Compare/, 'Price book'],
       [/Cats & pantry/, 'Past shops'],
+      [/Meals/, /Vitamins/],
+      [/Products/, 'Product price book'],
+      [/History/, 'No completed shops yet'],
       [/Settings/, 'Your data'],
     ] as const) {
       open(tab);
-      expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
+      expect(screen.getAllByRole('heading', { name: heading }).length).toBeGreaterThan(0);
     }
+  });
+
+  it('keeps the shopping list as the mobile starting view', () => {
+    window.innerWidth = 500;
+    render(<App />);
+    unlock();
+    expect(screen.getAllByRole('heading', { name: 'Shopping list' }).length).toBeGreaterThan(0);
+    const mobileNav = within(screen.getByRole('navigation', { name: 'Mobile sections' }));
+    expect(mobileNav.getByRole('button', { name: 'Shopping list' })).toBeInTheDocument();
+    expect(mobileNav.queryByRole('button', { name: 'Products' })).not.toBeInTheDocument();
+  });
+
+  it('filters the product catalogue by product name', () => {
+    render(<App />);
+    unlock();
+    open(/Products/);
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search products' }), {
+      target: { value: 'oats' },
+    });
+    expect(screen.getByRole('row', { name: /Rolled Oats/ })).toBeInTheDocument();
+    expect(screen.queryByRole('row', { name: /Tuna/ })).not.toBeInTheDocument();
   });
 });
