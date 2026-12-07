@@ -1,6 +1,16 @@
 import type { OptimizationResult } from '../engine/optimizer.ts';
 import type { AppState } from '../state.ts';
 
+export type SectionId =
+  | 'dashboard'
+  | 'shop'
+  | 'compare'
+  | 'pantry'
+  | 'meals'
+  | 'products'
+  | 'history'
+  | 'settings';
+
 export type Update = (fn: (s: AppState) => AppState) => void;
 
 export interface ViewProps {
@@ -8,6 +18,7 @@ export interface ViewProps {
   update: Update;
   result: OptimizationResult;
   today: string;
+  navigate: (section: SectionId) => void;
 }
 
 export function dollarsToCents(text: string): number | null {

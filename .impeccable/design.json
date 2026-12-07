@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T12:06:08.308+11:00",
+  "title": "Design System: SmartShop AU",
+  "extensions": {
+    "colorMeta": {
+      "page": { "role": "neutral", "displayName": "Stock Page", "canonical": "#e6e9e3" },
+      "paper": { "role": "neutral", "displayName": "Clipboard Paper", "canonical": "#f5f4ec" },
+      "paper-bright": { "role": "neutral", "displayName": "Bright Paper", "canonical": "#fffefa" },
+      "ink": { "role": "text", "displayName": "Graphite Ink", "canonical": "#171b21" },
+      "muted": { "role": "text", "displayName": "Pencil Grey", "canonical": "#586163" },
+      "rule": { "role": "border", "displayName": "Ledger Rule", "canonical": "#cbd1cb" },
+      "lime": { "role": "primary", "displayName": "Fluorescent Lime", "canonical": "#b8e63e" },
+      "lime-deep": { "role": "accent", "displayName": "Tally Green", "canonical": "#88ba20" },
+      "blue": { "role": "interactive", "displayName": "Cobalt Pencil", "canonical": "#3a68cb" },
+      "warn": { "role": "status", "displayName": "Warning Ink", "canonical": "#815c00" },
+      "bad": { "role": "status", "displayName": "Bad Red", "canonical": "#a53b2c" },
+      "warning-surface": { "role": "status", "displayName": "Warning Surface", "canonical": "#f2cf66" },
+      "over-surface": { "role": "status", "displayName": "Over-budget Surface", "canonical": "#f2a299" },
+      "warning-border": { "role": "border", "displayName": "Warning Border", "canonical": "#b18829" },
+      "warning-ink": { "role": "text", "displayName": "Warm Warning Ink", "canonical": "#49401f" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Hero Amount", "purpose": "Large fortnight budget totals." },
+      "headline": { "displayName": "Topbar Title", "purpose": "The active desktop section title." },
+      "title": { "displayName": "Card Title", "purpose": "Section and card headings." },
+      "body": { "displayName": "Inter Body", "purpose": "Operational copy, labels, and forms." },
+      "label": { "displayName": "Tracked Label", "purpose": "Tracked uppercase navigation and column labels." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "control-state", "value": "140ms ease", "purpose": "Button background, color, and border transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "760px", "purpose": "Switch to the fixed bottom-tab workflow and one-column layout." },
+      { "name": "compact-desktop", "value": "1050px", "purpose": "Narrow the fixed sidebar and main container padding." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact lime action with a graphite border and text.",
+      "html": "<button class=\"ds-btn-primary\">Open shopping list</button>",
+      "css": ".ds-btn-primary { display:inline-flex; min-height:2.7rem; align-items:center; justify-content:center; gap:.55rem; padding:.5rem .85rem; border:1px solid #171b21; border-radius:3px; background:#b8e63e; color:#171b21; font:700 1rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; cursor:pointer; transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease; } .ds-btn-primary:hover { background:#88ba20; } .ds-btn-primary:focus-visible { outline:3px solid #3a68cb; outline-offset:3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet bordered action for secondary workflows.",
+      "html": "<button class=\"ds-btn-ghost\">Adjust budget</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; min-height:2.7rem; align-items:center; justify-content:center; padding:.5rem .85rem; border:1px solid #cbd1cb; border-radius:3px; background:transparent; color:#171b21; font:700 1rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; cursor:pointer; transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease; } .ds-btn-ghost:hover { border-color:#171b21; background:#fffefa; } .ds-btn-ghost:focus-visible { outline:3px solid #3a68cb; outline-offset:3px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action with red text and border.",
+      "html": "<button class=\"ds-btn-danger\">Reset to starter data</button>",
+      "css": ".ds-btn-danger { display:inline-flex; min-height:2.7rem; align-items:center; justify-content:center; padding:.5rem .85rem; border:1px solid #a53b2c; border-radius:3px; background:transparent; color:#a53b2c; font:700 1rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; cursor:pointer; } .ds-btn-danger:focus-visible { outline:3px solid #3a68cb; outline-offset:3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Price and text entry on a bright paper field.",
+      "html": "<label class=\"ds-field\"><span>Search products</span><input class=\"ds-input\" type=\"search\" placeholder=\"Search products\"></label>",
+      "css": ".ds-field { display:grid; gap:.35rem; color:#586163; font:700 .78rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; }.ds-input { width:100%; min-height:2.75rem; padding:.55rem .7rem; border:1px solid #cbd1cb; border-radius:3px; background:#fffefa; color:#171b21; font:400 1rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; }.ds-input:focus { border-color:#171b21; }.ds-input:focus-visible { outline:3px solid #3a68cb; outline-offset:3px; }"
+    },
+    {
+      "name": "Desktop Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Fixed graphite sidebar with a lime active state.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-item\">Overview</button><button class=\"ds-nav-item ds-nav-active\">Shopping list</button><button class=\"ds-nav-item\">Compare prices</button></nav>",
+      "css": ".ds-nav { display:grid; width:248px; gap:.2rem; padding:.85rem; background:#171b21; }.ds-nav-item { display:flex; min-height:2.8rem; align-items:center; padding:.45rem .6rem; border:1px solid transparent; border-radius:3px; background:transparent; color:#d8ddd6; font:700 .88rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; text-align:left; }.ds-nav-item:hover { background:#252b2f; color:#fffefa; }.ds-nav-active { border-color:#b8e63e; background:#b8e63e; color:#171b21; }.ds-nav-item:focus-visible { outline:3px solid #91aef7; outline-offset:3px; }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Small ledger annotation for category and price state.",
+      "html": "<span class=\"ds-tag ds-tag-warn\">estimate</span>",
+      "css": ".ds-tag { display:inline-block; padding:.08rem .45rem; border:1px solid #cbd1cb; border-radius:2px; color:#586163; font:700 .68rem/1.4 Inter,ui-sans-serif,system-ui,sans-serif; white-space:nowrap; }.ds-tag-warn { border-color:#b18829; color:#815c00; }"
+    },
+    {
+      "name": "Clipboard Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Square ledger surface for a single planning or shopping region.",
+      "html": "<section class=\"ds-card\"><h2>Shopping list</h2><p>0 of 19 in the trolley</p></section>",
+      "css": ".ds-card { min-width:0; padding:1.2rem; border:1px solid #cbd1cb; background:#f5f4ec; color:#171b21; font:400 1rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; }.ds-card h2 { margin:0 0 .35rem; font-size:1.18rem; line-height:1.25; }.ds-card p { margin:.25rem 0 0; color:#586163; }"
+    },
+    {
+      "name": "Stocktake Grid",
+      "kind": "custom",
+      "refersTo": "stocktake-grid",
+      "description": "Three-column ruled stocktake summary with a warm running-low column.",
+      "html": "<div class=\"ds-stocktake\"><div><span>Items on the list</span><strong>19</strong></div><div><span>Prices to verify</span><strong>0</strong></div><div class=\"ds-stocktake-alert\"><span>Essentials running low</span><strong>4</strong></div></div>",
+      "css": ".ds-stocktake { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid #cbd1cb; border-bottom:1px solid #cbd1cb; }.ds-stocktake>div { display:flex; min-width:0; flex-direction:column; padding:.9rem 1rem; border-right:1px solid #cbd1cb; }.ds-stocktake>div:last-child { border-right:0; }.ds-stocktake span { color:#586163; font:800 .7rem/1.5 Inter,ui-sans-serif,system-ui,sans-serif; letter-spacing:.04em; text-transform:uppercase; }.ds-stocktake strong { margin-top:.2rem; font-size:1.8rem; font-variant-numeric:tabular-nums; letter-spacing:-.06em; }.ds-stocktake-alert { background:#f2cf66; color:#171b21; }.ds-stocktake-alert span { color:#49401f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kitchen Stocktake Sheet",
+    "overview": "SmartShop AU presents planning and shopping work as a practical household ledger: graphitic ink, pale stock-sheet surfaces, fluorescent-lime tally marks, and cobalt-pencil price notes. The desktop shell makes the budget and workspace visible at once; mobile narrows to the shopping workflow and a fixed five-section dock.",
+    "keyCharacteristics": [
+      "Ledger-like rows, ruled boundaries, and tabular prices",
+      "Lime for active totals and primary actions",
+      "Cobalt links and focus rings for secondary affordances",
+      "Flat, functional surfaces rather than decorative elevation"
+    ],
+    "rules": [
+      { "name": "The Lime-Only-For-Action Rule", "body": "Lime marks the live budget, primary action, or active navigation; it does not become a general card tint.", "section": "colors" },
+      { "name": "The Estimate-Always-Visible Rule", "body": "Missing or starter prices use the warm warning tag or copy rather than being represented as confirmed live pricing.", "section": "colors" },
+      { "name": "The Tabular-Amount Rule", "body": "Money totals and budget figures use tabular numerals; large totals use tight negative tracking.", "section": "typography" }
+    ],
+    "dos": [
+      "Do lead budget screens with the real estimated total and keep target/ceiling limits visible.",
+      "Do use lime for active, completed, or primary actions rather than decorative emphasis.",
+      "Do show missing prices, starter estimates, and browser-local records explicitly.",
+      "Do preserve tabular column treatment and ruled boundaries in desktop data surfaces.",
+      "Do retain the fixed five-tab mobile workflow and core mobile functionality."
+    ],
+    "donts": [
+      "Don't imply that catalogue or comparison prices are live retailer data.",
+      "Don't use shadows or elevated cards as the default depth system.",
+      "Don't replace the mobile workflow with desktop-only overview, product, or history views.",
+      "Don't hide the medical disclaimer or safety guidance in the meals and vitamins experience."
+    ]
+  }
+}
