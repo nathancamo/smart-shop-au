@@ -10,6 +10,7 @@ import { HistoryView } from './views/HistoryView.tsx';
 import { MealsView } from './views/MealsView.tsx';
 import { PantryView } from './views/PantryView.tsx';
 import { ProductsView } from './views/ProductsView.tsx';
+import { TempShopView } from './views/TempShopView.tsx';
 import { SettingsView } from './views/SettingsView.tsx';
 import { ShopView } from './views/ShopView.tsx';
 
@@ -17,6 +18,7 @@ const TABS = [
   { id: 'dashboard', label: 'Overview', mobileLabel: 'Overview', icon: '⌂', View: DashboardView },
   { id: 'shop', label: 'Shopping list', mobileLabel: 'Shop', icon: '▤', View: ShopView },
   { id: 'compare', label: 'Compare prices', mobileLabel: 'Compare', icon: '⇄', View: CompareView },
+  { id: 'tempshop', label: 'Temp shop', mobileLabel: 'Temp', icon: '✎', View: TempShopView },
   { id: 'pantry', label: 'Cats & pantry', mobileLabel: 'Pantry', icon: '♡', View: PantryView },
   { id: 'meals', label: 'Meals', mobileLabel: 'Meals', icon: '◉', View: MealsView },
   { id: 'products', label: 'Products', mobileLabel: 'Products', icon: '▦', View: ProductsView },
@@ -32,6 +34,7 @@ const sectionTitles: Record<SectionId, string> = {
   dashboard: 'Overview',
   shop: 'Shopping list',
   compare: 'Compare prices',
+  tempshop: 'Temp shop',
   pantry: 'Cats & pantry',
   meals: 'Meals & nutrition',
   products: 'Product insights',
@@ -58,10 +61,7 @@ function AccessGate({ onUnlock }: { onUnlock: () => void }) {
         </div>
         <p className="access-gate__title">SmartShop AU</p>
         <p className="access-gate__hint">Enter your access code to continue</p>
-        <form
-          className="access-gate__form"
-          onSubmit={(event) => event.preventDefault()}
-        >
+        <form className="access-gate__form" onSubmit={(event) => event.preventDefault()}>
           <label className="sr-only" htmlFor="access-answer">
             Secret answer
           </label>
@@ -86,9 +86,7 @@ function AccessGate({ onUnlock }: { onUnlock: () => void }) {
 
 function ShopApp() {
   const [state, setState] = useState(loadState);
-  const [tab, setTab] = useState<SectionId>(() =>
-    window.innerWidth > 760 ? 'dashboard' : 'shop',
-  );
+  const [tab, setTab] = useState<SectionId>(() => (window.innerWidth > 760 ? 'dashboard' : 'shop'));
   const today = todayIso();
 
   useEffect(() => saveState(state), [state]);
@@ -120,7 +118,11 @@ function ShopApp() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <button className="brand" onClick={() => navigate('dashboard')} aria-label="SmartShop AU home">
+        <button
+          className="brand"
+          onClick={() => navigate('dashboard')}
+          aria-label="SmartShop AU home"
+        >
           <span className="brand__mark" aria-hidden="true">
             SS
           </span>
@@ -215,25 +217,41 @@ function ShopApp() {
                 <span style={{ width: `${Math.min((total / state.ceilingCents) * 100, 100)}%` }} />
               </div>
               <div className="hero__limits">
-                <span>Target <strong>{formatCents(state.targetCents)}</strong></span>
-                <span>Ceiling <strong>{formatCents(state.ceilingCents)}</strong></span>
+                <span>
+                  Target <strong>{formatCents(state.targetCents)}</strong>
+                </span>
+                <span>
+                  Ceiling <strong>{formatCents(state.ceilingCents)}</strong>
+                </span>
               </div>
             </div>
           </header>
 
           {due.length > 0 && tab === 'shop' && (
             <button className="banner" onClick={() => navigate('pantry')}>
-              <span className="banner__icon" aria-hidden="true">!</span>
+              <span className="banner__icon" aria-hidden="true">
+                !
+              </span>
               <span>
                 <strong>Running low:</strong>{' '}
-                {due.map((prompt) => state.essentials.find((item) => item.id === prompt.id)?.label).join(', ')}
+                {due
+                  .map((prompt) => state.essentials.find((item) => item.id === prompt.id)?.label)
+                  .join(', ')}
               </span>
-              <span className="banner__arrow" aria-hidden="true">→</span>
+              <span className="banner__arrow" aria-hidden="true">
+                →
+              </span>
             </button>
           )}
 
           <div className={`view-layout view-layout--${tab}`}>
-            <View state={state} update={setState} result={result} today={today} navigate={navigate} />
+            <View
+              state={state}
+              update={setState}
+              result={result}
+              today={today}
+              navigate={navigate}
+            />
           </div>
         </main>
       </div>

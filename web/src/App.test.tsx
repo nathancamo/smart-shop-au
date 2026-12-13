@@ -16,8 +16,7 @@ describe('SmartShop AU App', () => {
         name,
       }),
     );
-  const clickButton = (name: RegExp) =>
-    fireEvent.click(screen.getByRole('button', { name }));
+  const clickButton = (name: RegExp) => fireEvent.click(screen.getByRole('button', { name }));
   const unlock = () =>
     fireEvent.change(screen.getByLabelText('Secret answer'), {
       target: { value: '28' },
@@ -97,5 +96,28 @@ describe('SmartShop AU App', () => {
     });
     expect(screen.getByRole('row', { name: /Rolled Oats/ })).toBeInTheDocument();
     expect(screen.queryByRole('row', { name: /Tuna/ })).not.toBeInTheDocument();
+  });
+  it('compares a pasted temp shop list across stores and delivery apps', () => {
+    render(<App />);
+    unlock();
+    open(/Temp shop/);
+
+    fireEvent.change(screen.getByLabelText('Paste your list'), {
+      target: { value: '2x milk\nunicorn tears' },
+    });
+    clickButton(/Add list/);
+
+    expect(screen.getByText(/Added 2 items/)).toBeInTheDocument();
+    expect(screen.getByText(/1 had no catalogue match/)).toBeInTheDocument();
+    expect(screen.getByText(/Cheapest single order/)).toBeInTheDocument();
+    expect(screen.getAllByText(/under minimum|estimated|no price/).length).toBeGreaterThan(0);
+
+    const price = screen.getByLabelText('unicorn tears price at ALDI on DoorDash');
+    fireEvent.change(price, { target: { value: '9.50' } });
+    fireEvent.blur(price);
+    expect(screen.getByLabelText('unicorn tears price at ALDI on DoorDash')).toHaveValue('9.50');
+
+    clickButton(/Clear list/);
+    expect(screen.getByText(/Nothing here yet/)).toBeInTheDocument();
   });
 });
