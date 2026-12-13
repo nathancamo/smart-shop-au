@@ -5,6 +5,7 @@ export type SectionId =
   | 'dashboard'
   | 'shop'
   | 'compare'
+  | 'tempshop'
   | 'pantry'
   | 'meals'
   | 'products'

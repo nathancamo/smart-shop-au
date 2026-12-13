@@ -26,6 +26,9 @@ npm run dev:api   # http://127.0.0.1:3001
 npm run dev:web   # http://127.0.0.1:5173
 ```
 
+## Temp shop
+The **Temp shop** tab takes a one-off pasted or uploaded (.txt/.csv) shopping list, matches each line to the catalogue, and ranks Coles, Woolworths and Aldi on DoorDash and Uber Eats. Prices are never fetched from the apps: type in what you see there, and anything left blank is estimated from in-store prices plus an editable app markup. Fees and minimum spend are editable too. The list lives only in this browser (`smartshop-au:tempshop:v1`) and is separate from the fortnightly plan.
+
 ## Hosting
 
 Runs on minipc, tailnet-only: https://minipc.goblin-geological.ts.net:8447/ (user service `smartshop` serves `~/smartshop/site` on 127.0.0.1:4173, shared with `tailscale serve`). Publish changes with `npm run deploy`.
